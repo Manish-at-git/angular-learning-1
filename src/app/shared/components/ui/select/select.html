@@ -1,0 +1,43 @@
+<div class="w-full space-y-1.5">
+  @if (label()) {
+    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+      {{ label() }}
+    </label>
+  }
+
+  <div class="relative">
+    <select
+      [disabled]="disabled()"
+      [ngModel]="value()"
+      (ngModelChange)="value.set($event)"
+      class="w-full appearance-none rounded-xl border border-slate-700/80 bg-slate-950/60 pl-4 pr-10 py-3 text-sm text-white outline-none transition duration-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 disabled:cursor-not-allowed disabled:opacity-50"
+      [class.border-rose-500]="error()"
+      [class.focus:border-rose-500]="error()"
+      [class.focus:ring-rose-500/20]="error()"
+    >
+      @if (placeholder()) {
+        <option value="" disabled class="bg-slate-900 text-slate-500">
+          {{ placeholder() }}
+        </option>
+      }
+
+      @for (option of options(); track option.value) {
+        <option [value]="option.value" class="bg-slate-900 text-white">
+          {{ option.label }}
+        </option>
+      }
+    </select>
+
+    <!-- Custom Dropdown Chevron Icon -->
+    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400">
+      <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+      </svg>
+    </div>
+  </div>
+
+  @if (error()) {
+    <p class="text-xs text-rose-400 font-medium">{{ error() }}</p>
+  }
+</div>
+

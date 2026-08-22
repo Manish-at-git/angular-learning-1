@@ -1,0 +1,51 @@
+<div class="flex items-center justify-between gap-4 py-3">
+  <!-- Info -->
+  <p class="text-xs text-slate-400">
+    Page <span class="font-bold text-white">{{ currentPage() }}</span> of
+    <span class="font-bold text-white">{{ totalPages() }}</span>
+  </p>
+
+  <!-- Page Buttons -->
+  <div class="flex items-center gap-1.5">
+    <!-- Prev -->
+    <button
+      type="button"
+      (click)="prevPage()"
+      [disabled]="currentPage() <= 1"
+      class="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-slate-800 bg-slate-900 text-slate-400 hover:bg-slate-800 hover:text-white transition disabled:cursor-not-allowed disabled:opacity-40"
+    >
+      <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+
+    <!-- Numeric pages -->
+    @for (page of pages(); track page) {
+      <button
+        type="button"
+        (click)="goToPage(page)"
+        class="inline-flex h-8 w-8 items-center justify-center rounded-xl text-xs font-semibold transition"
+        [class]="
+          currentPage() === page
+            ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
+            : 'border border-slate-800 bg-slate-900/60 text-slate-400 hover:bg-slate-800 hover:text-white'
+        "
+      >
+        {{ page }}
+      </button>
+    }
+
+    <!-- Next -->
+    <button
+      type="button"
+      (click)="nextPage()"
+      [disabled]="currentPage() >= totalPages()"
+      class="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-slate-800 bg-slate-900 text-slate-400 hover:bg-slate-800 hover:text-white transition disabled:cursor-not-allowed disabled:opacity-40"
+    >
+      <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+      </svg>
+    </button>
+  </div>
+</div>
+

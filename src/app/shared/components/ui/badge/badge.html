@@ -1,0 +1,43 @@
+<span
+  class="inline-flex items-center gap-1.5 rounded-full font-semibold select-none transition-colors"
+  [class.text-[10px]]="size() === 'sm'"
+  [class.px-2]="size() === 'sm'"
+  [class.py-0.5]="size() === 'sm'"
+  [class.text-xs]="size() === 'md'"
+  [class.px-2.5]="size() === 'md'"
+  [class.py-1]="size() === 'md'"
+  [class]="
+    variant() === 'primary'
+      ? 'border border-indigo-500/30 bg-indigo-500/15 text-indigo-300'
+      : variant() === 'success'
+      ? 'border border-emerald-500/30 bg-emerald-500/15 text-emerald-300'
+      : variant() === 'warning'
+      ? 'border border-amber-500/30 bg-amber-500/15 text-amber-300'
+      : variant() === 'danger'
+      ? 'border border-rose-500/30 bg-rose-500/15 text-rose-300'
+      : variant() === 'info'
+      ? 'border border-cyan-500/30 bg-cyan-500/15 text-cyan-300'
+      : 'border border-slate-700 bg-slate-800 text-slate-300'
+  "
+>
+  @if (dot()) {
+    <span
+      class="h-1.5 w-1.5 rounded-full"
+      [class]="
+        variant() === 'primary'
+          ? 'bg-indigo-400'
+          : variant() === 'success'
+          ? 'bg-emerald-400'
+          : variant() === 'warning'
+          ? 'bg-amber-400'
+          : variant() === 'danger'
+          ? 'bg-rose-400'
+          : variant() === 'info'
+          ? 'bg-cyan-400'
+          : 'bg-slate-400'
+      "
+    ></span>
+  }
+  <ng-content></ng-content>
+</span>
+

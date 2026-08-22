@@ -1,0 +1,28 @@
+<div class="w-full space-y-1.5">
+  @if (label()) {
+    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+      {{ label() }}
+    </label>
+  }
+
+  <div class="relative">
+    <textarea
+      [rows]="rows()"
+      [placeholder]="placeholder()"
+      [disabled]="disabled()"
+      [ngModel]="value()"
+      (ngModelChange)="value.set($event)"
+      class="w-full rounded-xl border border-slate-700/80 bg-slate-950/60 p-3 text-sm text-white placeholder-slate-500 outline-none transition duration-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-slate-900/40 resize-y"
+      [class.border-rose-500]="error()"
+      [class.focus:border-rose-500]="error()"
+      [class.focus:ring-rose-500/20]="error()"
+    ></textarea>
+  </div>
+
+  @if (error()) {
+    <p class="text-xs text-rose-400 font-medium">{{ error() }}</p>
+  } @else if (hint()) {
+    <p class="text-xs text-slate-500">{{ hint() }}</p>
+  }
+</div>
+

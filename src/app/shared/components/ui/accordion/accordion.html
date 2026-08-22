@@ -1,0 +1,33 @@
+<div class="w-full space-y-3">
+  @for (item of items(); track item.id) {
+    <div
+      class="rounded-2xl border border-slate-800/80 bg-slate-900/60 backdrop-blur-xl transition-all duration-200"
+      [class.border-indigo-500/50]="isOpen(item.id)"
+      [class.bg-slate-900/90]="isOpen(item.id)"
+    >
+      <button
+        type="button"
+        (click)="toggleItem(item.id)"
+        class="flex w-full items-center justify-between p-4 text-left font-semibold text-white transition focus:outline-none"
+      >
+        <span class="text-sm">{{ item.title }}</span>
+        <div
+          class="rounded-full bg-slate-800 p-1 text-slate-400 transition-transform duration-200"
+          [class.rotate-180]="isOpen(item.id)"
+          [class.text-indigo-400]="isOpen(item.id)"
+        >
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </div>
+      </button>
+
+      @if (isOpen(item.id)) {
+        <div class="px-4 pb-4 text-xs text-slate-400 leading-relaxed border-t border-slate-800/60 pt-3">
+          {{ item.content }}
+        </div>
+      }
+    </div>
+  }
+</div>
+

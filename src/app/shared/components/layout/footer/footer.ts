@@ -1,0 +1,14 @@
+import { Component, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
+
+@Component({
+  selector: 'app-footer',
+  imports: [RouterLink],
+  templateUrl: './footer.html',
+  styleUrl: './footer.css',
+})
+export class FooterComponent {
+  brandName = input<string>('QuickStore');
+  year = new Date().getFullYear();
+}
+

@@ -1,0 +1,52 @@
+<div class="w-full space-y-2">
+  @if (label()) {
+    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
+      {{ label() }}
+    </label>
+  }
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+    @for (opt of options(); track opt.value) {
+      <div
+        (click)="selectOption(opt.value)"
+        class="relative flex flex-col justify-between rounded-2xl border p-4 transition-all duration-200"
+        [class.cursor-pointer]="!disabled()"
+        [class.cursor-not-allowed]="disabled()"
+        [class.opacity-50]="disabled()"
+        [class]="value() === opt.value 
+          ? 'border-indigo-500/80 bg-indigo-500/10 shadow-lg shadow-indigo-500/10' 
+          : 'border-slate-800 bg-slate-950/60 hover:border-slate-700'"
+      >
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <div class="flex items-center gap-2.5">
+            <!-- Radio Circle Indicator -->
+            <div 
+              class="h-4 w-4 rounded-full border-2 flex items-center justify-center transition-colors"
+              [class]="value() === opt.value ? 'border-indigo-500' : 'border-slate-600'"
+            >
+              @if (value() === opt.value) {
+                <div class="h-2 w-2 rounded-full bg-indigo-500"></div>
+              }
+            </div>
+            <span class="text-sm font-semibold" [class]="value() === opt.value ? 'text-white' : 'text-slate-300'">
+              {{ opt.label }}
+            </span>
+          </div>
+
+          @if (opt.badge) {
+            <span class="rounded-full bg-indigo-500/20 px-2 py-0.5 text-[10px] font-bold text-indigo-300">
+              {{ opt.badge }}
+            </span>
+          }
+        </div>
+
+        @if (opt.description) {
+          <p class="text-xs text-slate-400 pl-6.5">
+            {{ opt.description }}
+          </p>
+        }
+      </div>
+    }
+  </div>
+</div>
+

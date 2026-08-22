@@ -1,0 +1,76 @@
+<header class="sticky top-0 z-40 w-full border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-xl">
+  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <!-- Left: Hamburger + Logo -->
+    <div class="flex items-center gap-4">
+      <button
+        type="button"
+        (click)="toggleSidebar.emit()"
+        class="rounded-xl p-2 text-slate-400 hover:bg-slate-900 hover:text-white lg:hidden"
+      >
+        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+
+      <a routerLink="/" class="flex items-center gap-2.5 group">
+        <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-tr from-indigo-500 to-violet-600 shadow-md shadow-indigo-500/25 group-hover:scale-105 transition-transform">
+          <svg class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+        </div>
+        <span class="text-lg font-black tracking-tight text-white">
+          Quick<span class="text-indigo-400">Store</span>
+        </span>
+      </a>
+    </div>
+
+    <!-- Center: Primary Nav Links -->
+    <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+      <a routerLink="/" class="hover:text-white transition">Catalog</a>
+      <a routerLink="/ui" class="text-indigo-400 hover:text-indigo-300 transition">UI Kit</a>
+      <a routerLink="/wishlist" class="hover:text-white transition">Wishlist</a>
+    </nav>
+
+    <!-- Right: Actions & User Avatar -->
+    <div class="flex items-center gap-3">
+      <!-- Search Button Trigger -->
+      <button
+        type="button"
+        (click)="searchClick.emit()"
+        class="rounded-xl p-2 text-slate-400 hover:bg-slate-900 hover:text-white transition"
+      >
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+      </button>
+
+      <!-- Cart Icon with Badge -->
+      <a
+        routerLink="/cart"
+        class="relative rounded-xl p-2 text-slate-400 hover:bg-slate-900 hover:text-white transition"
+      >
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+        </svg>
+        @if (cartCount() > 0) {
+          <span class="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-indigo-600 text-[10px] font-bold text-white shadow-md shadow-indigo-600/40">
+            {{ cartCount() }}
+          </span>
+        }
+      </a>
+
+      <!-- User Profile / Sign in button -->
+      @if (isLoggedIn()) {
+        <app-avatar [name]="userName() || 'User'" size="sm" status="online" />
+      } @else {
+        <a
+          routerLink="/auth"
+          class="rounded-xl bg-indigo-600 px-3.5 py-1.5 text-xs font-semibold text-white shadow-md shadow-indigo-600/30 hover:bg-indigo-500 transition"
+        >
+          Sign In
+        </a>
+      }
+    </div>
+  </div>
+</header>
+

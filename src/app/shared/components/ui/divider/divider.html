@@ -1,0 +1,14 @@
+@if (orientation() === 'horizontal') {
+  <div class="relative my-4 flex items-center w-full">
+    <div class="flex-grow border-t border-slate-800"></div>
+    @if (label()) {
+      <span class="mx-4 shrink-0 text-xs font-semibold uppercase tracking-wider text-slate-500">
+        {{ label() }}
+      </span>
+      <div class="flex-grow border-t border-slate-800"></div>
+    }
+  </div>
+} @else {
+  <div class="inline-block h-full min-h-[1em] w-[1px] self-stretch bg-slate-800 mx-2"></div>
+}
+

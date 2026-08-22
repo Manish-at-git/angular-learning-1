@@ -1,0 +1,490 @@
+<div class="min-h-screen bg-slate-950 px-4 py-8 text-white sm:px-6 lg:px-8">
+  <!-- Layout Preview: Sidebar Drawer -->
+  <app-sidebar [isOpen]="isSidebarOpen()" (close)="isSidebarOpen.set(false)" />
+
+  <div class="mx-auto max-w-6xl space-y-8">
+    <!-- Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800/80 pb-6">
+      <div>
+        <div class="inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3 py-1 text-xs font-semibold text-indigo-300 mb-2">
+          ⚡ QuickStore Modern UI Component System
+        </div>
+        <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">
+          Design System & Component Showcase
+        </h1>
+        <p class="mt-1 text-sm text-slate-400">
+          Explore all 20+ Angular Standalone components built with Signals, fine-grained reactivity, and Tailwind CSS.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button
+          type="button"
+          (click)="isSidebarOpen.set(true)"
+          class="rounded-xl border border-slate-800 bg-slate-900 px-3.5 py-2 text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition flex items-center gap-2"
+        >
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <span>Open Drawer</span>
+        </button>
+
+        <a
+          routerLink="/auth"
+          class="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-md shadow-indigo-600/30 hover:bg-indigo-500 transition"
+        >
+          Go to Auth Step
+        </a>
+      </div>
+    </div>
+
+    <!-- Category Tabs Navigation -->
+    <div class="bg-slate-900/60 p-1.5 rounded-2xl border border-slate-800/80 backdrop-blur-xl">
+      <app-tabs [tabs]="categoryTabs" [(activeTab)]="activeCategory" />
+    </div>
+
+    <!-- Interactive Debug Controls -->
+    <div class="flex flex-wrap items-center gap-3 rounded-2xl border border-slate-800 bg-slate-900/40 p-4 text-xs">
+      <span class="font-semibold uppercase tracking-wider text-slate-400 mr-2">Interactive Controls:</span>
+      
+      <button
+        type="button"
+        (click)="toggleDisabled()"
+        class="rounded-xl px-3.5 py-2 font-semibold transition"
+        [class]="isDisabled() ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'"
+      >
+        {{ isDisabled() ? '🔓 Enable All Inputs' : '🔒 Disable All Inputs' }}
+      </button>
+
+      <button
+        type="button"
+        (click)="toggleError()"
+        class="rounded-xl px-3.5 py-2 font-semibold transition"
+        [class]="hasError() ? 'bg-rose-500 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'"
+      >
+        {{ hasError() ? '✓ Clear Validation Errors' : '⚠ Trigger Validation Errors' }}
+      </button>
+
+      <button
+        type="button"
+        (click)="resetAll()"
+        class="rounded-xl bg-slate-800 px-3.5 py-2 font-semibold text-slate-300 hover:bg-slate-700 transition"
+      >
+        ↺ Reset Values
+      </button>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB 1: FORM INPUTS & CONTROLS               -->
+    <!-- ========================================== -->
+    @if (activeCategory() === 'forms') {
+      <div class="space-y-6 animate-fadeIn">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          
+          <!-- Text Input -->
+          <app-card title="Text Input" subtitle="app-input with model() signal">
+            <app-input
+              label="Full Name"
+              placeholder="e.g. Sarah Connor"
+              [disabled]="isDisabled()"
+              [error]="hasError() ? 'Please provide your full name' : null"
+              [(value)]="textValue"
+            />
+          </app-card>
+
+          <!-- Password Input -->
+          <app-card title="Password Input" subtitle="app-password-input with eye toggle">
+            <app-password-input
+              label="Password"
+              placeholder="Enter password..."
+              [showForgotLink]="true"
+              [disabled]="isDisabled()"
+              [error]="hasError() ? 'Password must be at least 8 characters' : null"
+              [(value)]="passwordValue"
+            />
+          </app-card>
+
+          <!-- Select Dropdown -->
+          <app-card title="Select / Dropdown" subtitle="app-select with option list">
+            <app-select
+              label="Product Category"
+              placeholder="Select category..."
+              [options]="categoryOptions"
+              [disabled]="isDisabled()"
+              [error]="hasError() ? 'Please select a category' : null"
+              [(value)]="categoryValue"
+            />
+          </app-card>
+
+          <!-- Search Bar -->
+          <app-card title="Search Bar" subtitle="app-search-bar with submit/clear events">
+            <app-search-bar
+              [disabled]="isDisabled()"
+              [(query)]="searchQuery"
+              (search)="showInfoToast()"
+            />
+          </app-card>
+
+          <!-- Textarea -->
+          <app-card title="Textarea" subtitle="app-textarea multi-line input">
+            <app-textarea
+              label="Order Notes / Delivery Instructions"
+              placeholder="Write any special requests..."
+              [rows]="3"
+              [disabled]="isDisabled()"
+              [error]="hasError() ? 'Note is required' : null"
+              [(value)]="textareaValue"
+            />
+          </app-card>
+
+          <!-- File Upload / Dropzone -->
+          <app-card title="File Upload / Dropzone" subtitle="app-file-upload with drag-and-drop">
+            <app-file-upload
+              label="Proof of ID / Product Receipt"
+              [disabled]="isDisabled()"
+              (fileSelected)="showSuccessToast()"
+            />
+          </app-card>
+
+          <!-- Checkbox & Switch -->
+          <app-card title="Checkbox & Toggle Switch" subtitle="app-checkbox & app-switch">
+            <div class="space-y-5">
+              <app-checkbox
+                label="Save Credentials"
+                description="Keep local session token active in IndexedDB"
+                [disabled]="isDisabled()"
+                [(checked)]="rememberMeValue"
+              />
+
+              <app-divider />
+
+              <app-switch
+                label="Instant Push Notifications"
+                description="Receive discount drop alerts and shipping updates"
+                [disabled]="isDisabled()"
+                [(checked)]="notificationsEnabled"
+              />
+            </div>
+          </app-card>
+
+          <!-- Radio Group -->
+          <app-card title="Radio Card Group" subtitle="app-radio with custom cards">
+            <app-radio
+              label="Delivery Shipping Method"
+              [options]="shippingOptions"
+              [disabled]="isDisabled()"
+              [(value)]="shippingMethod"
+            />
+          </app-card>
+
+        </div>
+      </div>
+    }
+
+    <!-- ========================================== -->
+    <!-- TAB 2: DATA DISPLAY & ORGANIZATION          -->
+    <!-- ========================================== -->
+    @if (activeCategory() === 'display') {
+      <div class="space-y-6 animate-fadeIn">
+        
+        <!-- Stat / Metric Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <app-stat-card
+            title="Total Revenue"
+            value="$45,231.89"
+            change="+20.1%"
+            [isPositive]="true"
+            description="vs last month"
+          />
+          <app-stat-card
+            title="Active Orders"
+            value="142 Orders"
+            change="+12.5%"
+            [isPositive]="true"
+            description="3 awaiting fulfillment"
+          />
+          <app-stat-card
+            title="Cart Abandonment"
+            value="14.2%"
+            change="-4.3%"
+            [isPositive]="true"
+            description="improvement"
+          />
+        </div>
+
+        <!-- Badges & Avatars -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <app-card title="Badges / Status Pills" subtitle="app-badge with variants & dot indicators">
+            <div class="flex flex-wrap items-center gap-3">
+              <app-badge variant="primary" [dot]="true">Featured</app-badge>
+              <app-badge variant="success" [dot]="true">In Stock</app-badge>
+              <app-badge variant="warning" [dot]="true">Low Inventory</app-badge>
+              <app-badge variant="danger" [dot]="true">Sold Out</app-badge>
+              <app-badge variant="info">Fast Shipping</app-badge>
+              <app-badge variant="neutral">Clearance</app-badge>
+            </div>
+          </app-card>
+
+          <app-card title="Avatars & Fallbacks" subtitle="app-avatar with image, initials, and status">
+            <div class="flex items-center gap-4">
+              <app-avatar name="Sarah Connor" size="xl" status="online" />
+              <app-avatar name="Alex Johnson" size="lg" status="busy" />
+              <app-avatar name="Michael Scott" size="md" status="away" />
+              <app-avatar name="Bruce Wayne" size="sm" status="offline" />
+            </div>
+          </app-card>
+        </div>
+
+        <!-- Data Table -->
+        <app-card title="Data Table" subtitle="app-table with generic columns & responsive container">
+          <app-table [columns]="tableColumns" [data]="tableData" />
+        </app-card>
+
+        <!-- Accordion & Empty State -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <app-card title="Accordion / Collapsible FAQ" subtitle="app-accordion with toggle animation">
+            <app-accordion [items]="accordionItems" />
+          </app-card>
+
+          <app-card title="Empty State Panel" subtitle="app-empty-state with call-to-action">
+            <app-empty-state
+              title="No Saved Wishlist Items"
+              description="Your saved list is empty. Browse the product catalog to add your favorite gadgets!"
+              actionLabel="Explore Catalog"
+              (action)="showInfoToast()"
+            />
+          </app-card>
+        </div>
+
+      </div>
+    }
+
+    <!-- ========================================== -->
+    <!-- TAB 3: FEEDBACK, ALERTS & OVERLAYS          -->
+    <!-- ========================================== -->
+    @if (activeCategory() === 'feedback') {
+      <div class="space-y-6 animate-fadeIn">
+        
+        <!-- Button Variants -->
+        <app-card title="Action Buttons & States" subtitle="app-button with variants, sizes & loading spinner">
+          <div class="flex flex-wrap items-center gap-3">
+            <app-button variant="primary" (clicked)="showSuccessToast()">Primary Action</app-button>
+            <app-button variant="secondary">Secondary Action</app-button>
+            <app-button variant="outline">Outline Variant</app-button>
+            <app-button variant="danger" (clicked)="showErrorToast()">Danger Action</app-button>
+            <app-button variant="ghost">Ghost Button</app-button>
+            <app-button variant="primary" [loading]="true">Processing...</app-button>
+            <app-button variant="secondary" [disabled]="true">Disabled Button</app-button>
+          </div>
+        </app-card>
+
+        <!-- Toast Notifications Triggers -->
+        <app-card title="Toast Notifications System" subtitle="Global ToastService injected with Signal state">
+          <p class="text-xs text-slate-400 mb-4">
+            Click to trigger floating auto-dismiss snackbars rendered globally via <code class="text-indigo-400">&lt;app-toast-container /&gt;</code>:
+          </p>
+          <div class="flex flex-wrap items-center gap-3">
+            <app-button variant="primary" size="sm" (clicked)="showSuccessToast()">🎉 Success Toast</app-button>
+            <app-button variant="danger" size="sm" (clicked)="showErrorToast()">🚨 Error Toast</app-button>
+            <app-button variant="secondary" size="sm" (clicked)="showInfoToast()">ℹ Info Toast</app-button>
+            <app-button variant="outline" size="sm" (clicked)="showWarningToast()">⚠ Warning Toast</app-button>
+          </div>
+        </app-card>
+
+        <!-- Modal Dialog Trigger -->
+        <app-card title="Modal / Dialog Window" subtitle="app-modal with glassmorphism backdrop & keyboard/outside click">
+          <app-button variant="primary" (clicked)="isModalOpen.set(true)">
+            Open Confirmation Modal
+          </app-button>
+
+          <app-modal
+            title="Confirm Checkout Order"
+            description="Are you ready to charge your card and place this order?"
+            [isOpen]="isModalOpen()"
+            (close)="isModalOpen.set(false)"
+          >
+            <p class="text-sm text-slate-300">
+              Total payment of <strong class="text-white font-bold">$249.99</strong> will be charged to your selected payment method.
+            </p>
+
+            <div footer class="flex items-center gap-3">
+              <app-button variant="secondary" size="sm" (clicked)="isModalOpen.set(false)">Cancel</app-button>
+              <app-button variant="primary" size="sm" (clicked)="isModalOpen.set(false); showSuccessToast()">
+                Confirm & Pay
+              </app-button>
+            </div>
+          </app-modal>
+        </app-card>
+
+        <!-- Inline Alerts -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <app-alert type="info" title="System Maintenance">
+            IndexedDB automatic backups occur daily at midnight UTC.
+          </app-alert>
+          <app-alert type="success" title="Item Shipped">
+            Your tracking number is <span class="font-mono font-bold">#TRK-98310</span>.
+          </app-alert>
+          <app-alert type="warning" title="Session Timeout">
+            Please save your checkout progress before leaving.
+          </app-alert>
+          <app-alert type="danger" title="Payment Error">
+            Your card was declined by the issuing bank.
+          </app-alert>
+        </div>
+
+        <!-- Progress Bar, Spinner & Skeleton -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <app-card title="Progress Meter" subtitle="app-progress with clamped value">
+            <app-progress [value]="progressValue()" label="Storage Quota" variant="primary" />
+            <div class="mt-4 flex gap-2">
+              <button
+                type="button"
+                (click)="progressValue.set(25)"
+                class="rounded-lg bg-slate-800 px-2.5 py-1 text-[11px] hover:bg-slate-700"
+              >
+                25%
+              </button>
+              <button
+                type="button"
+                (click)="progressValue.set(68)"
+                class="rounded-lg bg-slate-800 px-2.5 py-1 text-[11px] hover:bg-slate-700"
+              >
+                68%
+              </button>
+              <button
+                type="button"
+                (click)="progressValue.set(100)"
+                class="rounded-lg bg-slate-800 px-2.5 py-1 text-[11px] hover:bg-slate-700"
+              >
+                100%
+              </button>
+            </div>
+          </app-card>
+
+          <app-card title="Spinners & Loaders" subtitle="app-spinner with sizes">
+            <div class="flex items-center gap-6 py-2">
+              <app-spinner size="sm" />
+              <app-spinner size="md" label="Loading..." />
+              <app-spinner size="lg" />
+            </div>
+          </app-card>
+
+          <app-card title="Skeleton Shimmer" subtitle="app-skeleton wireframes">
+            <div class="space-y-2.5">
+              <app-skeleton height="1.25rem" width="60%" />
+              <app-skeleton height="0.875rem" width="100%" />
+              <app-skeleton height="0.875rem" width="80%" />
+            </div>
+          </app-card>
+        </div>
+
+      </div>
+    }
+
+    <!-- ========================================== -->
+    <!-- TAB 4: LAYOUT & NAVIGATION                 -->
+    <!-- ========================================== -->
+    @if (activeCategory() === 'layout') {
+      <div class="space-y-8 animate-fadeIn">
+        
+        <!-- Breadcrumbs -->
+        <app-card title="Breadcrumbs Path" subtitle="app-breadcrumbs for route navigation">
+          <app-breadcrumbs [items]="breadcrumbItems" />
+        </app-card>
+
+        <!-- Tabs Component Showcase -->
+        <app-card title="Tab Bar & Segmented Controls" subtitle="app-tabs with Underline, Pills, and Segmented box variants">
+          <div class="space-y-6">
+            <!-- Style 1: Underline -->
+            <div>
+              <p class="text-xs font-semibold uppercase text-slate-400 mb-2">Variant 1: Underline Style</p>
+              <app-tabs [tabs]="filterTabs" [(activeTab)]="selectedFilterTab" variant="underline" />
+            </div>
+
+            <!-- Style 2: Floating Pills -->
+            <div>
+              <p class="text-xs font-semibold uppercase text-slate-400 mb-2">Variant 2: Floating Pills</p>
+              <app-tabs [tabs]="filterTabs" [(activeTab)]="selectedFilterTab" variant="pills" />
+            </div>
+
+            <!-- Style 3: Segmented Box Control -->
+            <div>
+              <p class="text-xs font-semibold uppercase text-slate-400 mb-2">Variant 3: Segmented Box (Full Width)</p>
+              <app-tabs [tabs]="authTabs" [(activeTab)]="authTabDemo" variant="segmented" [fullWidth]="true" />
+            </div>
+
+            <div class="rounded-xl bg-slate-950/70 p-3 text-xs font-mono text-slate-400 flex items-center justify-between">
+              <span>Active Filter Tab Signal:</span>
+              <span class="font-bold text-indigo-300">"{{ selectedFilterTab() }}"</span>
+            </div>
+          </div>
+        </app-card>
+
+        <!-- Navbar Preview -->
+        <app-card title="Navbar / App Header Preview" subtitle="app-navbar with logo, links, search & cart badge">
+          <div class="overflow-hidden rounded-2xl border border-slate-800">
+            <app-navbar [cartCount]="3" [wishlistCount]="5" [isLoggedIn]="true" />
+          </div>
+        </app-card>
+
+        <!-- Pagination -->
+        <app-card title="Pagination Controls" subtitle="app-pagination with computed total pages">
+          <app-pagination [totalItems]="120" [pageSize]="12" [(currentPage)]="currentPage" />
+        </app-card>
+
+        <!-- Footer Preview -->
+        <app-card title="Footer Preview" subtitle="app-footer with columns & copyright">
+          <div class="overflow-hidden rounded-2xl border border-slate-800">
+            <app-footer />
+          </div>
+        </app-card>
+
+      </div>
+    }
+
+    <!-- ========================================== -->
+    <!-- LIVE SIGNALS MONITOR                       -->
+    <!-- ========================================== -->
+    <div class="rounded-3xl border border-slate-800 bg-slate-900/60 p-6 backdrop-blur-xl">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-800 text-xs">
+        <div class="flex items-center gap-2 font-bold text-emerald-400">
+          <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>LIVE SIGNALS STATE MONITOR (PARENT REACTIVE STATE)</span>
+        </div>
+        <span class="text-slate-500 font-mono">Fine-grained reactive updates</span>
+      </div>
+
+      <div class="mt-4 grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3 font-mono text-xs">
+        <div class="rounded-xl bg-slate-950/80 p-3 border border-slate-800">
+          <div class="text-slate-500 text-[10px] uppercase">textValue</div>
+          <div class="text-indigo-300 font-bold truncate">{{ textValue() || '(empty)' }}</div>
+        </div>
+        <div class="rounded-xl bg-slate-950/80 p-3 border border-slate-800">
+          <div class="text-slate-500 text-[10px] uppercase">category</div>
+          <div class="text-indigo-300 font-bold truncate">{{ categoryValue() || '(none)' }}</div>
+        </div>
+        <div class="rounded-xl bg-slate-950/80 p-3 border border-slate-800">
+          <div class="text-slate-500 text-[10px] uppercase">rememberMe</div>
+          <div class="font-bold" [class]="rememberMeValue() ? 'text-emerald-400' : 'text-rose-400'">
+            {{ rememberMeValue() }}
+          </div>
+        </div>
+        <div class="rounded-xl bg-slate-950/80 p-3 border border-slate-800">
+          <div class="text-slate-500 text-[10px] uppercase">notifications</div>
+          <div class="font-bold" [class]="notificationsEnabled() ? 'text-emerald-400' : 'text-rose-400'">
+            {{ notificationsEnabled() }}
+          </div>
+        </div>
+        <div class="rounded-xl bg-slate-950/80 p-3 border border-slate-800">
+          <div class="text-slate-500 text-[10px] uppercase">shipping</div>
+          <div class="text-indigo-300 font-bold truncate">{{ shippingMethod() }}</div>
+        </div>
+        <div class="rounded-xl bg-slate-950/80 p-3 border border-slate-800">
+          <div class="text-slate-500 text-[10px] uppercase">currentPage</div>
+          <div class="text-indigo-300 font-bold">Page {{ currentPage() }}</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

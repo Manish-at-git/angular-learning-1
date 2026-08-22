@@ -1,11 +1,28 @@
-import { Component } from '@angular/core';
+import { Component, effect, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 
 @Component({
-  selector: 'app-auth',
-  imports: [],
+  selector: 'auth',
+  imports: [FormsModule],
   templateUrl: './auth.html',
   styleUrl: './auth.css',
 })
 export class AuthComponent {
-  // TODO: Step 1 - Add your Signals, form state, and auth methods here
+  activeTab = signal<number>(0);
+  loginForm = signal({
+    email: '',
+    password: '',
+  });
+  registerForm = signal({
+    name: '',
+    email: '',
+    password: '',
+  });
+
+  constructor() {
+    effect(() => {
+      console.log('Active Tab:', this.loginForm());
+    });
+  }
+
 }
