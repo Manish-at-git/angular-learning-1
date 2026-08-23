@@ -1,12 +1,13 @@
 import { Routes } from '@angular/router';
+import { HomeComponent } from './features/home/home';
 import { AuthComponent } from './features/auth/auth';
 import { UiShowcaseComponent } from './features/ui-showcase/ui-showcase';
+import { LifecycleDemoComponent } from './features/lifecycle-demo/lifecycle-demo';
 
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: '/ui',
-    pathMatch: 'full',
+    component: HomeComponent,
   },
   {
     path: 'auth',
@@ -15,5 +16,9 @@ export const routes: Routes = [
   {
     path: 'ui',
     component: UiShowcaseComponent,
+  },
+  {
+    path: 'lifecycle',
+    component: LifecycleDemoComponent,
   },
 ];

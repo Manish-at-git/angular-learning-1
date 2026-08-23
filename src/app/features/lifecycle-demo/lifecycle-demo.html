@@ -1,0 +1,239 @@
+<div class="min-h-screen bg-slate-950 px-4 py-8 text-white sm:px-6 lg:px-8">
+  <div class="mx-auto max-w-6xl space-y-8">
+    
+    <!-- Top Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800/80 pb-6">
+      <div>
+        <div class="inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3 py-1 text-xs font-semibold text-indigo-300 mb-2">
+          🧠 Angular Deep-Dive
+        </div>
+        <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">
+          Lifecycle Hooks Playground
+        </h1>
+        <p class="mt-1 text-sm text-slate-400">
+          See the exact execution order of Angular lifecycle hooks vs React useEffect in real time.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a
+          routerLink="/auth"
+          class="rounded-xl border border-slate-800 bg-slate-900 px-4 py-2 text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition"
+        >
+          Back to Auth
+        </a>
+        <a
+          routerLink="/ui"
+          class="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-md shadow-indigo-600/30 hover:bg-indigo-500 transition"
+        >
+          UI Showcase
+        </a>
+      </div>
+    </div>
+
+    <!-- Interactive Trigger Panel -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      
+      <!-- Control Triggers Card -->
+      <div class="rounded-3xl border border-slate-800 bg-slate-900/60 p-6 backdrop-blur-xl space-y-6">
+        <h2 class="text-base font-bold text-white border-b border-slate-800 pb-3 flex items-center justify-between">
+          <span>Lifecycle Controls</span>
+          <i class="fa-solid fa-gamepad text-indigo-400"></i>
+        </h2>
+
+        <div class="space-y-4 text-xs">
+          <!-- Mount / Unmount Toggle -->
+          <div class="space-y-2">
+            <span class="text-slate-400 font-semibold uppercase">1. Mount / Unmount Component:</span>
+            <app-button
+              [variant]="isChildMounted() ? 'danger' : 'primary'"
+              [fullWidth]="true"
+              (clicked)="toggleChildMount()"
+            >
+              <i class="fa-solid" [class]="isChildMounted() ? 'fa-trash-can mr-1.5' : 'fa-plus mr-1.5'"></i>
+              <span>{{ isChildMounted() ? 'Unmount Child Component' : 'Mount Child Component' }}</span>
+            </app-button>
+            <p class="text-[11px] text-slate-500">
+              Triggers: <code class="text-emerald-400">ngOnInit</code> on mount, <code class="text-rose-400">ngOnDestroy</code> &amp; <code class="text-rose-400">DestroyRef</code> on unmount.
+            </p>
+          </div>
+
+          <!-- Update Prop -->
+          <div class="space-y-2 pt-2 border-t border-slate-800">
+            <span class="text-slate-400 font-semibold uppercase">2. Change Input Prop:</span>
+            <app-button
+              variant="secondary"
+              [fullWidth]="true"
+              [disabled]="!isChildMounted()"
+              (clicked)="incrementProp()"
+            >
+              <i class="fa-solid fa-arrow-up-right-dots mr-1.5"></i>
+              <span>Increment Prop (Count: {{ countProp() }})</span>
+            </app-button>
+            <p class="text-[11px] text-slate-500">
+              Triggers: <code class="text-amber-400">ngOnChanges</code> in child.
+            </p>
+          </div>
+
+          <!-- Clear Logs -->
+          <div class="pt-2 border-t border-slate-800">
+            <app-button variant="ghost" size="sm" [fullWidth]="true" (clicked)="clearLogs()">
+              <i class="fa-solid fa-rotate-left mr-1.5"></i>
+              <span>Clear Audit Stream</span>
+            </app-button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Child Component Live Target -->
+      <div class="lg:col-span-2 flex flex-col justify-center">
+        @if (isChildMounted()) {
+          <app-child-timer
+            [parentCount]="countProp()"
+            (logEvent)="handleChildLog($event)"
+          />
+        } @else {
+          <div class="flex flex-col items-center justify-center rounded-3xl border border-dashed border-slate-800 bg-slate-950/40 p-12 text-center text-slate-500 space-y-3">
+            <i class="fa-solid fa-power-off text-3xl text-slate-600"></i>
+            <p class="text-sm font-semibold text-slate-400">Child Component is Unmounted</p>
+            <p class="text-xs max-w-xs">
+              Click &quot;Mount Child Component&quot; above to instantiate and observe the lifecycle sequence.
+            </p>
+          </div>
+        }
+      </div>
+
+    </div>
+
+    <!-- Live Chronological Event Stream -->
+    <div class="rounded-3xl border border-slate-800 bg-slate-900/60 p-6 backdrop-blur-xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <h2 class="text-sm font-bold text-white">Live Lifecycle Event Stream (Chronological)</h2>
+        </div>
+        <span class="text-xs font-mono text-slate-400">{{ lifecycleLogs().length }} events captured</span>
+      </div>
+
+      <div class="max-h-80 overflow-y-auto space-y-2.5 pr-2 font-mono text-xs">
+        @for (log of lifecycleLogs(); track $index) {
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-950/80 p-3 hover:border-slate-700 transition">
+            <div class="flex items-center gap-3">
+              <span class="text-[10px] text-slate-500">{{ log.time }}</span>
+              <span class="rounded-lg px-2 py-0.5 text-[11px] font-bold" [class]="log.badgeColor">
+                {{ log.hook }}
+              </span>
+              <span class="text-slate-300 font-sans text-xs">{{ log.detail }}</span>
+            </div>
+
+            <div class="flex items-center gap-1.5 text-[10px] text-indigo-400 bg-indigo-500/10 px-2 py-1 rounded-lg shrink-0">
+              <span class="text-slate-400">React:</span>
+              <span>{{ log.reactEquivalent }}</span>
+            </div>
+          </div>
+        } @empty {
+          <div class="py-8 text-center text-slate-500 text-xs">
+            Interact with the buttons above to record lifecycle events.
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- React vs Angular Lifecycle Guide (Rosetta Stone) -->
+    <div class="rounded-3xl border border-slate-800 bg-slate-900/60 p-6 backdrop-blur-xl space-y-6">
+      <h2 class="text-base font-bold text-white border-b border-slate-800 pb-3 flex items-center justify-between">
+        <span>React vs. Modern Angular Lifecycle Rosetta Stone</span>
+        <i class="fa-brands fa-react text-cyan-400 text-lg"></i>
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+        
+        <!-- Hook 1: ngOnInit -->
+        <div class="rounded-2xl border border-slate-800 bg-slate-950/60 p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-emerald-400 font-mono">ngOnInit()</span>
+            <span class="rounded bg-emerald-500/10 px-2 py-0.5 text-[10px] text-emerald-300 font-semibold">Mount</span>
+          </div>
+          <p class="text-slate-400 text-[11px] leading-relaxed">
+            Called once after input properties are set. Best for initial data fetching and starting timers.
+          </p>
+          <div class="pt-2 border-t border-slate-800 text-[11px] text-indigo-300">
+            <strong class="text-slate-400">React:</strong> <code class="text-white">useEffect(() =&gt; &#123;&#125;, [])</code>
+          </div>
+        </div>
+
+        <!-- Hook 2: ngOnChanges -->
+        <div class="rounded-2xl border border-slate-800 bg-slate-950/60 p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-amber-400 font-mono">ngOnChanges()</span>
+            <span class="rounded bg-amber-500/10 px-2 py-0.5 text-[10px] text-amber-300 font-semibold">Props</span>
+          </div>
+          <p class="text-slate-400 text-[11px] leading-relaxed">
+            Called whenever bound inputs change. Provides previous and current values.
+          </p>
+          <div class="pt-2 border-t border-slate-800 text-[11px] text-indigo-300">
+            <strong class="text-slate-400">React:</strong> <code class="text-white">useEffect(() =&gt; &#123;&#125;, [prop])</code>
+          </div>
+        </div>
+
+        <!-- Hook 3: ngAfterViewInit -->
+        <div class="rounded-2xl border border-slate-800 bg-slate-950/60 p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-violet-400 font-mono">ngAfterViewInit()</span>
+            <span class="rounded bg-violet-500/10 px-2 py-0.5 text-[10px] text-violet-300 font-semibold">DOM</span>
+          </div>
+          <p class="text-slate-400 text-[11px] leading-relaxed">
+            Called once after component template and ViewChild elements are initialized in the DOM.
+          </p>
+          <div class="pt-2 border-t border-slate-800 text-[11px] text-indigo-300">
+            <strong class="text-slate-400">React:</strong> <code class="text-white">useLayoutEffect()</code> / ref ready
+          </div>
+        </div>
+
+        <!-- Hook 4: ngOnDestroy -->
+        <div class="rounded-2xl border border-slate-800 bg-slate-950/60 p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-rose-400 font-mono">ngOnDestroy()</span>
+            <span class="rounded bg-rose-500/10 px-2 py-0.5 text-[10px] text-rose-300 font-semibold">Unmount</span>
+          </div>
+          <p class="text-slate-400 text-[11px] leading-relaxed">
+            Called immediately before destruction. Clean up subscriptions, intervals, and event listeners.
+          </p>
+          <div class="pt-2 border-t border-slate-800 text-[11px] text-indigo-300">
+            <strong class="text-slate-400">React:</strong> <code class="text-white">return () =&gt; cleanup()</code>
+          </div>
+        </div>
+
+        <!-- Hook 5: DestroyRef (Modern) -->
+        <div class="rounded-2xl border border-slate-800 bg-slate-950/60 p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-cyan-400 font-mono">DestroyRef</span>
+            <span class="rounded bg-cyan-500/10 px-2 py-0.5 text-[10px] text-cyan-300 font-semibold">Modern</span>
+          </div>
+          <p class="text-slate-400 text-[11px] leading-relaxed">
+            Functional cleanup without implementing class interfaces. Can be used inside utility functions and custom services!
+          </p>
+          <div class="pt-2 border-t border-slate-800 text-[11px] text-indigo-300">
+            <strong class="text-slate-400">React:</strong> Inline cleanup callback
+          </div>
+        </div>
+
+        <!-- Hook 6: afterNextRender -->
+        <div class="rounded-2xl border border-slate-800 bg-slate-950/60 p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-indigo-400 font-mono">afterNextRender()</span>
+            <span class="rounded bg-indigo-500/10 px-2 py-0.5 text-[10px] text-indigo-300 font-semibold">SSR Safe</span>
+          </div>
+          <p class="text-slate-400 text-[11px] leading-relaxed">
+            Guarantees browser-only DOM access. Won't execute during Server-Side Rendering (SSR) to prevent crashes.
+          </p>
+          <div class="pt-2 border-t border-slate-800 text-[11px] text-indigo-300">
+            <strong class="text-slate-400">React:</strong> <code class="text-white">typeof window !== 'undefined'</code>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>

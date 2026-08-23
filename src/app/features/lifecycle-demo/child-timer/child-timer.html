@@ -1,0 +1,31 @@
+<div class="rounded-3xl border border-indigo-500/40 bg-gradient-to-b from-indigo-950/40 to-slate-900/80 p-6 backdrop-blur-xl ring-1 ring-indigo-500/20 space-y-4">
+  <div class="flex items-center justify-between border-b border-indigo-500/20 pb-3">
+    <div class="flex items-center gap-2">
+      <span class="flex h-3 w-3 rounded-full bg-emerald-400 animate-ping"></span>
+      <h3 class="text-sm font-bold text-white">Live Child Component Instance</h3>
+    </div>
+    <span class="rounded-full bg-indigo-500/20 px-2.5 py-0.5 text-[10px] font-bold text-indigo-300 font-mono">
+      &lt;app-child-timer&gt;
+    </span>
+  </div>
+
+  <div class="grid grid-cols-2 gap-4 text-center">
+    <div class="rounded-2xl border border-slate-800 bg-slate-950/60 p-4">
+      <span class="text-xs text-slate-400 font-semibold uppercase">Received Parent Prop</span>
+      <p class="mt-1 text-2xl font-extrabold text-indigo-400 font-mono">{{ parentCount }}</p>
+    </div>
+
+    <div class="rounded-2xl border border-slate-800 bg-slate-950/60 p-4">
+      <span class="text-xs text-slate-400 font-semibold uppercase">Internal Timer Interval</span>
+      <p class="mt-1 text-2xl font-extrabold text-emerald-400 font-mono">
+        <span #timerDisplay>{{ secondsElapsed }}s</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="text-[11px] text-slate-400 text-center">
+    <i class="fa-solid fa-clock-rotate-left mr-1 text-indigo-400"></i>
+    Timer interval running in <code class="text-indigo-300">ngOnInit()</code>, cleared in <code class="text-rose-300">ngOnDestroy()</code>
+  </div>
+</div>
+

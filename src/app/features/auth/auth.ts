@@ -24,5 +24,4 @@ export class AuthComponent {
       console.log('Active Tab:', this.loginForm());
     });
   }
-
 }

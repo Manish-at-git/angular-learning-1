@@ -19,6 +19,7 @@ export class SidebarComponent {
   navItems = input<NavItem[]>([
     { label: 'Catalog / Home', route: '/' },
     { label: 'UI Showcase', route: '/ui', badge: 'New' },
+    { label: 'Lifecycle Demo', route: '/lifecycle', badge: 'Learn' },
     { label: 'Wishlist', route: '/wishlist' },
     { label: 'Cart', route: '/cart' },
     { label: 'Checkout', route: '/checkout' },
